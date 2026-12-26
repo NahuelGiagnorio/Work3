@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>OAJNU · Nuestro 2026 (carrusel tipo resumen anual)</title>
+<!--
+  Carrusel de Instagram, 9 placas de 1080 x 1350 px (4:5), con estética de "resumen musical del año".
+  Sigue el Manual de Identidad Visual Institucional de OAJNU:
+  - Colores: naranja #e05206, cyan #009aa6, blanco y grises. Nunca naranja sobre cyan ni al revés.
+  - Sobre naranja o cyan se escribe en blanco; sobre blanco, gris oscuro, naranja o cyan.
+  - Nunito Black para títulos, ExtraBold para subtítulos y resaltados, Regular para texto.
+  - Texturas de papel, resaltadores, elementos con vértices redondeados y sin sombras.
+  - Logo original sin modificar: blanco sobre color, naranja sobre blanco.
+  Para exportar a PNG: node render.mjs
+-->
+<style>
+  @font-face { font-family: Nunito; font-weight: 400; src: url(fonts/nunito-latin-400-normal.woff2) format("woff2"); }
+  @font-face { font-family: Nunito; font-weight: 700; src: url(fonts/nunito-latin-700-normal.woff2) format("woff2"); }
+  @font-face { font-family: Nunito; font-weight: 800; src: url(fonts/nunito-latin-800-normal.woff2) format("woff2"); }
+  @font-face { font-family: Nunito; font-weight: 900; src: url(fonts/nunito-latin-900-normal.woff2) format("woff2"); }
+
+  :root {
+    --naranja: #e05206;
+    --cyan: #009aa6;
+    --gris: #3a3a3a;
+    --gris-claro: #ececec;
+    --blanco: #ffffff;
+    --m-lado: 96px;
+    --m-arriba: 72px;
+    --m-abajo: 72px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #222; font-family: Nunito, Calibri, sans-serif; display: flex; flex-wrap: wrap; gap: 40px; padding: 40px; }
+
+  .placa {
+    position: relative; width: 1080px; height: 1350px; overflow: hidden;
+    padding: var(--m-arriba) var(--m-lado) var(--m-abajo);
+    display: flex; flex-direction: column; color: var(--blanco);
+  }
+  .placa.naranja { background: var(--naranja); }
+  .placa.cyan { background: var(--cyan); }
+  .placa.blanca { background: #f4f4f2; color: var(--gris); }
+  .papel { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+  .deco { position: absolute; z-index: 0; pointer-events: none; }
+  .placa > *:not(.papel):not(.deco) { position: relative; z-index: 1; }
+
+  /* Encabezado: logo + etiqueta del año */
+  .cabecera { display: flex; justify-content: space-between; align-items: center; height: 64px; }
+  .cabecera img { height: 52px; display: block; }
+  .anio { font-weight: 800; font-size: 26px; letter-spacing: 2px; padding: 8px 22px; border-radius: 999px; border: 3px solid currentColor; }
+  .blanca .anio { color: var(--naranja); }
+
+  .cuerpo { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+
+  /* Etiqueta tipo "pista" */
+  .pista { display: inline-flex; align-items: center; gap: 14px; align-self: flex-start; font-weight: 800; font-size: 28px; letter-spacing: 1px; padding: 10px 26px 10px 12px; border-radius: 999px; margin-bottom: 40px; }
+  .pista .play { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  .pista .play svg { width: 18px; height: 18px; margin-left: 3px; }
+  .naranja .pista, .cyan .pista { background: var(--blanco); }
+  .naranja .pista { color: var(--naranja); }
+  .cyan .pista { color: var(--cyan); }
+  .naranja .pista .play { background: var(--naranja); }
+  .cyan .pista .play { background: var(--cyan); }
+  .blanca .pista { background: var(--naranja); color: var(--blanco); }
+  .blanca .pista .play { background: var(--blanco); }
+
+  h1 { font-weight: 900; font-size: 116px; line-height: 1.0; letter-spacing: -1px; }
+  h2 { font-weight: 900; font-size: 72px; line-height: 1.08; letter-spacing: -0.5px; }
+  p { font-size: 40px; line-height: 1.35; }
+  strong { font-weight: 800; }
+
+  /* Número gigante */
+  .numero { font-weight: 900; font-size: 300px; line-height: 0.9; letter-spacing: -8px; margin: 28px 0 18px -8px; }
+  .blanca .numero { color: var(--naranja); }
+  .unidad { font-weight: 900; font-size: 64px; line-height: 1.05; }
+  .blanca .unidad { color: var(--gris); }
+
+  /* Resaltador */
+  .resaltado { position: relative; white-space: nowrap; }
+  .resaltado::before { content: ""; position: absolute; z-index: -1; left: -10px; right: -14px; bottom: 0.06em; height: 0.46em; border-radius: 14px 22px 18px 12px; transform: rotate(-1.2deg); }
+  .blanca .resaltado::before { background: rgba(224, 82, 6, 0.35); }
+  .naranja .resaltado::before, .cyan .resaltado::before { background: rgba(255, 255, 255, 0.32); }
+
+  /* Papel roto (estilo escolar) */
+  .papelito {
+    display: inline-block; align-self: flex-start; background: var(--blanco); padding: 16px 38px 20px; font-weight: 900;
+    clip-path: polygon(1% 8%, 6% 2%, 14% 6%, 22% 1%, 31% 5%, 40% 0%, 50% 4%, 59% 1%, 68% 5%, 77% 1%, 86% 4%, 94% 0%, 99% 6%, 100% 50%, 98% 94%, 92% 99%, 83% 96%, 74% 100%, 65% 95%, 56% 99%, 47% 96%, 38% 100%, 29% 95%, 20% 99%, 11% 96%, 3% 100%, 0% 52%);
+    transform: rotate(-2deg);
+  }
+  .naranja .papelito { color: var(--naranja); }
+  .cyan .papelito { color: var(--cyan); }
+
+  /* Ecualizador (barras redondeadas) */
+  .eq { display: flex; align-items: flex-end; gap: 14px; height: 120px; }
+  .eq i { display: block; width: 26px; border-radius: 13px; background: currentColor; }
+
+  /* Pie: barra de reproducción como indicador de avance */
+  .pie { height: 72px; display: flex; align-items: center; gap: 24px; font-weight: 800; font-size: 24px; }
+  .barra { flex: 1; height: 12px; border-radius: 6px; position: relative; }
+  .naranja .barra, .cyan .barra { background: rgba(255, 255, 255, 0.35); }
+  .blanca .barra { background: var(--gris-claro); }
+  .barra b { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; }
+  .naranja .barra b, .cyan .barra b { background: var(--blanco); }
+  .blanca .barra b { background: var(--naranja); }
+  .barra b::after { content: ""; position: absolute; right: -12px; top: -8px; width: 28px; height: 28px; border-radius: 50%; background: inherit; }
+  .tiempo { min-width: 90px; text-align: right; letter-spacing: 1px; }
+  .blanca .tiempo { color: var(--gris); }
+  .deslizar { display: inline-flex; align-items: center; gap: 14px; font-weight: 800; font-size: 28px; padding: 12px 28px; border-radius: 999px; background: var(--blanco); color: var(--naranja); }
+  .deslizar svg { width: 40px; height: 22px; }
+
+  /* ---------- 1. Portada ---------- */
+  .portada h1 { font-size: 124px; }
+  .portada .bajada { margin-top: 40px; font-size: 42px; max-width: 560px; }
+  .vinilo { right: -180px; bottom: 110px; width: 580px; height: 580px; }
+  .portada .cuerpo { justify-content: flex-start; padding-top: 150px; }
+
+  /* ---------- 4. Top 5 ---------- */
+  .lista { display: flex; flex-direction: column; gap: 18px; margin-top: 44px; }
+  .tema { display: flex; align-items: center; gap: 26px; padding: 20px 28px; border-radius: 30px; background: rgba(255, 255, 255, 0.16); }
+  .tema .n { flex: none; width: 66px; font-weight: 900; font-size: 56px; line-height: 1; text-align: center; }
+  .tema p { font-size: 33px; line-height: 1.25; font-weight: 700; flex: 1; }
+  .tema.uno { background: var(--blanco); color: var(--naranja); }
+  .tema.uno p { font-weight: 900; }
+  .tema .eq { height: 46px; gap: 6px; color: var(--naranja); }
+  .tema .eq i { width: 10px; border-radius: 5px; }
+
+  /* ---------- 5. Lanzamiento ---------- */
+  .lanzamiento { display: flex; gap: 40px; align-items: center; margin-top: 10px; }
+  .tapa { flex: none; width: 300px; height: 300px; border-radius: 36px; background: var(--naranja); color: var(--blanco); display: flex; flex-direction: column; justify-content: space-between; padding: 30px; }
+  .tapa img { width: 190px; display: block; }
+  .tapa span { font-weight: 900; font-size: 44px; line-height: 1; }
+  .tapa small { display: block; font-weight: 800; font-size: 22px; letter-spacing: 2px; margin-top: 8px; opacity: 0.9; }
+  .badge { display: inline-block; font-weight: 900; font-size: 24px; letter-spacing: 3px; padding: 8px 18px; border-radius: 999px; background: var(--cyan); color: var(--blanco); margin-bottom: 16px; }
+
+  /* ---------- 6. Gira ---------- */
+  .gira { margin-top: 36px; }
+  .ruta { width: 100%; height: 190px; display: block; margin-bottom: 26px; }
+
+  /* ---------- 7. Feat ---------- */
+  .feat { display: inline-flex; align-items: baseline; gap: 18px; flex-wrap: wrap; font-weight: 900; font-size: 64px; line-height: 1.1; margin-top: 10px; }
+  .feat em { font-style: italic; font-weight: 800; font-size: 44px; opacity: 0.9; }
+
+  /* ---------- 8. Cita ---------- */
+  .comillas { width: 120px; height: 96px; margin-bottom: 30px; }
+  .cita { font-weight: 800; font-size: 54px; line-height: 1.28; color: var(--gris); }
+  .cita .n { color: var(--naranja); }
+  .cita .c { color: var(--cyan); }
+
+  /* ---------- 9. Cierre ---------- */
+  .final .cuerpo { align-items: center; text-align: center; }
+  .final h1 { font-size: 104px; }
+  .final .papelito { align-self: center; font-size: 52px; margin-top: 34px; }
+  .controles { display: flex; align-items: center; gap: 56px; margin-top: 70px; }
+  .controles svg { display: block; }
+  .final .logo-grande { height: 92px; margin-top: 70px; }
+  .final .usuario { font-weight: 800; font-size: 32px; margin-top: 16px; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="arrugas" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.0045 0.006" numOctaves="4" seed="7" result="ruido"/>
+      <feDiffuseLighting in="ruido" lighting-color="#fff" surfaceScale="7" result="luz"><feDistantLight azimuth="235" elevation="58"/></feDiffuseLighting>
+      <feColorMatrix in="luz" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -0.9 0 0 0 0.9" result="sombras"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="grano"/>
+      <feColorMatrix in="grano" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.05 0" result="granoA"/>
+      <feMerge><feMergeNode in="sombras"/><feMergeNode in="granoA"/></feMerge>
+    </filter>
+    <filter id="arrugasOscuras" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.0045 0.006" numOctaves="4" seed="11" result="ruido"/>
+      <feDiffuseLighting in="ruido" lighting-color="#fff" surfaceScale="7" result="luz"><feDistantLight azimuth="235" elevation="58"/></feDiffuseLighting>
+      <feColorMatrix in="luz" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.55 0 0 0 0.5"/>
+    </filter>
+    <symbol id="play" viewBox="0 0 18 18"><path d="M3 2.5 15 9 3 15.5z" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ 1. PORTADA ============ -->
+<section class="placa naranja portada" id="p1">
+  <svg class="papel" viewBox="0 0 1080 1350" preserveAspectRatio="none"><rect width="1080" height="1350" filter="url(#arrugas)" opacity="0.55"/></svg>
+  <!-- Disco de vinilo con el año -->
+  <svg class="deco vinilo" viewBox="0 0 620 620">
+    <circle cx="310" cy="310" r="300" fill="#fff" opacity="0.14"/>
+    <circle cx="310" cy="310" r="250" fill="none" stroke="#fff" stroke-opacity="0.22" stroke-width="6"/>
+    <circle cx="310" cy="310" r="200" fill="none" stroke="#fff" stroke-opacity="0.22" stroke-width="6"/>
+    <circle cx="310" cy="310" r="150" fill="none" stroke="#fff" stroke-opacity="0.22" stroke-width="6"/>
+    <circle cx="310" cy="310" r="100" fill="#fff" opacity="0.9"/>
+    <circle cx="310" cy="310" r="14" fill="#e05206"/>
+  </svg>
+  <div class="cabecera">
+    <img src="assets/logo-blanco.png" alt="OAJNU">
+    <span class="anio">Nuestro 2026</span>
+  </div>
+  <div class="cuerpo">
+    <span class="pista"><span class="play"><svg><use href="#play" color="#fff"/></svg></span>Resumen del año</span>
+    <h1>Tu 2026 con OAJNU ya está <span class="resaltado">listo</span></h1>
+    <p class="bajada">Deslizá para ver qué hicimos <strong>en todo el país</strong>.</p>
+  </div>
+  <div class="pie">
+    <div class="barra"><b style="width: 6%"></b></div>
+    <span class="deslizar">Deslizá <svg viewBox="0 0 40 22" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 11h34M26 2l10 9-10 9"/></svg></span>
+  </div>
+</section>
+
+<!-- ============ 2. PROYECTOS ============ -->
+<section class="placa cyan" id="p2">
+  <svg class="papel" viewBox="0 0 1080 1350" preserveAspectRatio="none"><rect width="1080" height="1350" filter="url(#arrugas)" opacity="0.5"/></svg>
+  <div class="cabecera">
+    <img src="assets/logo-blanco.png" alt="OAJNU">
+    <span class="anio">Nuestro 2026</span>
+  </div>
+  <div class="cuerpo">
+    <span class="pista"><span class="play"><svg><use href="#play" color="#fff"/></svg></span>Pista 02 · Proyectos</span>
+    <h2>Este año no paramos ni un segundo.</h2>
+    <div class="numero">21</div>
+    <div class="unidad">proyectos</div>
+    <span class="papelito" style="font-size: 56px; margin-top: 30px;">en 8 provincias</span>
+  </div>
+  <div class="pie">
+    <div class="eq" style="height: 56px; gap: 8px;"><i style="height: 40%; width: 12px"></i><i style="height: 90%; width: 12px"></i><i style="height: 60%; width: 12px"></i><i style="height: 100%; width: 12px"></i></div>
+    <div class="barra"><b style="width: 17%"></b></div>
+    <span class="tiempo">02 / 09</span>
+  </div>
+</section>
+
+<!-- ============ 3. PARTICIPANTES ============ -->
+<section class="placa blanca" id="p3">
+  <svg class="papel" viewBox="0 0 1080 1350" preserveAspectRatio="none"><rect width="1080" height="1350" filter="url(#arrugasOscuras)" opacity="0.5"/></svg>
+  <div class="cabecera">
+    <img src="assets/logo-naranja.png" alt="OAJNU">
+    <span class="anio">Nuestro 2026</span>
+  </div>
+  <div class="cuerpo">
+    <span class="pista"><span class="play"><svg><use href="#play" color="#e05206"/></svg></span>Pista 03 · Participantes</span>
+    <h2>Y no estuvimos <span class="resaltado">solos/as</span>.</h2>
+    <div class="numero" style="font-size: 260px;">+2800</div>
+    <div class="unidad">participantes</div>
+    <p style="margin-top: 22px;">fueron parte de nuestros proyectos.</p>
+  </div>
+  <div class="pie">
+    <div class="eq" style="height: 56px; gap: 8px; color: var(--cyan);"><i style="height: 70%; width: 12px"></i><i style="height: 40%; width: 12px"></i><i style="height: 100%; width: 12px"></i><i style="height: 55%; width: 12px"></i></div>
+    <div class="barra"><b style="width: 28%"></b></div>
+    <span class="tiempo">03 / 09</span>
+  </div>
+</section>
+
+<!-- ============ 4. TOP 5 ============ -->
+<section class="placa naranja" id="p4">
+  <svg class="papel" viewBox="0 0 1080 1350" preserveAspectRatio="none"><rect width="1080" height="1350" filter="url(#arrugas)" opacity="0.55"/></svg>
+  <div class="cabecera">
+    <img src="assets/logo-blanco.png" alt="OAJNU">
+    <span class="anio">Nuestro 2026</span>
+  </div>
+  <div class="cuerpo">
+    <span class="pista"><span class="play"><svg><use href="#play" color="#fff"/></svg></span>Pista 04 · Top 5</span>
+    <h2>Los temas que más <span class="resaltado">sonaron</span> en 2026</h2>
+    <div class="lista">
+      <div class="tema uno"><span class="n">1</span><p>Participación e incidencia pública de las juventudes</p>
+        <div class="eq"><i style="height: 50%"></i><i style="height: 100%"></i><i style="height: 70%"></i></div></div>
+      <div class="tema"><span class="n">2</span><p>Ambiente y desarrollo sostenible</p></div>
+      <div class="tema"><span class="n">3</span><p>Igualdad y perspectiva de género</p></div>
+      <div class="tema"><span class="n">4</span><p>Educación de calidad</p></div>
+      <div class="tema"><span class="n">5</span><p>Entornos digitales</p></div>
+    </div>
+  </div>
+  <div class="pie">
+    <div class="barra"><b style="width: 39%"></b></div>
+    <span class="tiempo">04 / 09</span>
+  </div>
+</section>
+
+<!-- ============ 5. VOLUNTARIADO ============ -->
+<section class="placa blanca" id="p5">
+  <svg class="papel" viewBox="0 0 1080 1350" preserveAspectRatio="none"><rect width="1080" height="1350" filter="url(#arrugasOscuras)" opacity="0.5"/></svg>
+  <div class="cabecera">
+    <img src="assets/logo-naranja.png" alt="OAJNU">
+    <span class="anio">Nuestro 2026</span>
+  </div>
+  <div class="cuerpo">
+    <span class="pista"><span class="play"><svg><use href="#play" color="#e05206"/></svg></span>Pista 05 · Voluntariado</span>
+    <h2>Nuevos <span class="resaltado">lanzamientos</span> del año</h2>
+    <div class="numero">+160</div>
+    <div class="lanzamiento">
+      <div class="tapa">
+        <img src="assets/logo-blanco.png" alt="">
+        <div><span>Nuevas voces</span><small>EDICIÓN 2026</small></div>
+      </div>
+      <div>
+        <span class="badge">NUEVO</span>
+        <p><strong style="color: var(--naranja)">voluntarios/as</strong> se sumaron a OAJNU.</p>
+      </div>
+    </div>
+  </div>
+  <div class="pie">
+    <div class="eq" style="height: 56px; gap: 8px; color: var(--cyan);"><i style="height: 55%; width: 12px"></i><i style="height: 100%; width: 12px"></i><i style="height: 35%; width: 12px"></i><i style="height: 75%; width: 12px"></i></div>
+    <div class="barra"><b style="width: 50%"></b></div>
+    <span class="tiempo">05 / 09</span>
+  </div>
+</section>
+
+<!-- ============ 6. DE GIRA ============ -->
+<section class="placa cyan" id="p6">
+  <svg class="papel" viewBox="0 0 1080 1350" preserveAspectRatio="none"><rect width="1080" height="1350" filter="url(#arrugas)" opacity="0.5"/></svg>
+  <div class="cabecera">
+    <img src="assets/logo-blanco.png" alt="OAJNU">
+    <span class="anio">Nuestro 2026</span>
+  </div>
+  <div class="cuerpo">
+    <span class="pista"><span class="play"><svg><use href="#play" color="#fff"/></svg></span>Pista 06 · De gira</span>
+    <h2>OAJNU <span class="resaltado">de gira</span></h2>
+    <div class="gira">
+      <!-- Ruta punteada entre sedes (ilustrativa) -->
+      <svg class="ruta" viewBox="0 0 888 190" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M40 150 C 180 20, 300 20, 420 110 S 680 190, 840 50" stroke-width="8" stroke-dasharray="2 26"/>
+        <circle cx="40" cy="150" r="20" fill="#fff"/>
+        <circle cx="420" cy="110" r="20" fill="#fff"/>
+        <circle cx="840" cy="50" r="20" fill="#fff"/>
+        <circle cx="236" cy="54" r="12" fill="#fff" stroke="none"/>
+        <circle cx="640" cy="152" r="12" fill="#fff" stroke="none"/>
+      </svg>
+      <div class="numero" style="margin-top: 0;">23</div>
+      <div class="unidad">voluntarios/as</div>
+      <p style="margin-top: 22px;">viajaron por el país para ser parte de <strong>proyectos de otras sedes</strong>.</p>
+    </div>
+  </div>
+  <div class="pie">
+    <div class="barra"><b style="width: 61%"></b></div>
+    <span class="tiempo">06 / 09</span>
+  </div>
+</section>
+
+<!-- ============ 7. COLABORACIONES ============ -->
+<section class="placa naranja" id="p7">
+  <svg class="papel" viewBox="0 0 1080 1350" preserveAspectRatio="none"><rect width="1080" height="1350" filter="url(#arrugas)" opacity="0.55"/></svg>
+  <div class="cabecera">
+    <img src="assets/logo-blanco.png" alt="OAJNU">
+    <span class="anio">Nuestro 2026</span>
+  </div>
+  <div class="cuerpo">
+    <span class="pista"><span class="play"><svg><use href="#play" color="#fff"/></svg></span>Pista 07 · Colaboraciones</span>
+    <h2>Los mejores temas se hacen <span class="resaltado">en equipo</span>.</h2>
+    <div class="numero">+180</div>
+    <div class="unidad">alianzas nos acompañaron</div>
+    <span class="papelito feat" style="margin-top: 40px;">OAJNU <em>feat.</em> +180 alianzas</span>
+  </div>
+  <div class="pie">
+    <div class="eq" style="height: 56px; gap: 8px;"><i style="height: 85%; width: 12px"></i><i style="height: 45%; width: 12px"></i><i style="height: 100%; width: 12px"></i><i style="height: 60%; width: 12px"></i></div>
+    <div class="barra"><b style="width: 72%"></b></div>
+    <span class="tiempo">07 / 09</span>
+  </div>
+</section>
+
+<!-- ============ 8. CITA ============ -->
+<section class="placa blanca" id="p8">
+  <svg class="papel" viewBox="0 0 1080 1350" preserveAspectRatio="none"><rect width="1080" height="1350" filter="url(#arrugasOscuras)" opacity="0.5"/></svg>
+  <div class="cabecera">
+    <img src="assets/logo-naranja.png" alt="OAJNU">
+    <span class="anio">Nuestro 2026</span>
+  </div>
+  <div class="cuerpo">
+    <svg class="comillas" viewBox="0 0 120 96"><path d="M8 88V56C8 28 22 10 48 4l6 14C38 24 32 34 32 48h20v40zM68 88V56c0-28 14-46 40-52l6 14c-16 6-22 16-22 30h20v40z" fill="#009aa6" stroke="#009aa6" stroke-width="6" stroke-linejoin="round"/></svg>
+    <p class="cita">Detrás de cada número hay algo que <span class="resaltado">no entra en un ranking</span>: jóvenes que <span class="n">se escucharon, debatieron y construyeron en conjunto</span> por una sociedad <span class="c">más democrática, inclusiva y promotora de derechos</span>.</p>
+  </div>
+  <div class="pie">
+    <div class="barra"><b style="width: 83%"></b></div>
+    <span class="tiempo">08 / 09</span>
+  </div>
+</section>
+
+<!-- ============ 9. CIERRE ============ -->
+<section class="placa naranja final" id="p9">
+  <svg class="papel" viewBox="0 0 1080 1350" preserveAspectRatio="none"><rect width="1080" height="1350" filter="url(#arrugas)" opacity="0.55"/></svg>
+  <div class="cabecera">
+    <span></span>
+    <span class="anio">Nuestro 2026</span>
+  </div>
+  <div class="cuerpo">
+    <h1>Gracias por ser parte de nuestro 2026</h1>
+    <span class="papelito">¿Qué momento pondrías en repetición?</span>
+    <!-- Controles de reproducción: anterior, play, repetir -->
+    <div class="controles">
+      <svg width="64" height="64" viewBox="0 0 64 64" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M50 12 22 32l28 20z"/><path d="M12 12v40" fill="none"/></svg>
+      <svg width="132" height="132" viewBox="0 0 132 132"><circle cx="66" cy="66" r="66" fill="#fff"/><path d="M52 40 94 66 52 92z" fill="#e05206" stroke="#e05206" stroke-width="10" stroke-linejoin="round"/></svg>
+      <svg width="72" height="72" viewBox="0 0 72 72" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 30v-4a10 10 0 0 1 10-10h34M48 6l10 10-10 10"/><path d="M58 42v4a10 10 0 0 1-10 10H14M24 66 14 56l10-10"/></svg>
+    </div>
+    <img class="logo-grande" src="assets/logo-blanco.png" alt="OAJNU">
+    <span class="usuario">@oajnu</span>
+  </div>
+  <div class="pie">
+    <div class="barra"><b style="width: 98%"></b></div>
+    <span class="tiempo">09 / 09</span>
+  </div>
+</section>
+
+</body>
+</html>
