@@ -30,6 +30,8 @@ Las placas 2, 3 y 6 tienen marcos con línea punteada para poner fotos. Cada mar
 
 Conviene que cada foto tenga al menos 900 px de lado.
 
+Ya están puestas las fotos que mandó el equipo (`assets/foto-p2.jpg`, `foto-p3a/b/c.jpg` y `foto-p6.jpg`). Las recorté para centrar a las personas y sacar la marca de agua de OAJNU de las esquinas.
+
 ## Antes de publicar
 
 - **Top 5 (placa 4):** confirmar con qué criterio está ordenado (por ejemplo, cantidad de proyectos o de participantes por tema). Como “los que más sonaron” se lee como un ranking, el orden tiene que tener respaldo. Si no hay un criterio claro, conviene sacar los números y presentarlo como “los temas que sonaron en 2026”.
