@@ -43,10 +43,10 @@
   .placa.blanca { background: #f4f4f2; color: var(--gris); }
   .papel { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
   .deco { position: absolute; z-index: 0; pointer-events: none; }
-  .placa > *:not(.papel):not(.deco) { position: relative; z-index: 1; }
+  .placa > *:not(.papel):not(.deco):not(.chispa) { position: relative; z-index: 1; }
 
   /* Encabezado: logo + etiqueta del año */
-  .cabecera { display: flex; justify-content: space-between; align-items: center; height: 64px; }
+  .cabecera { flex: none; display: flex; justify-content: space-between; align-items: center; height: 64px; }
   .cabecera img { height: 52px; display: block; }
   .anio { font-weight: 800; font-size: 26px; letter-spacing: 2px; padding: 8px 22px; border-radius: 999px; border: 3px solid currentColor; }
   .blanca .anio { color: var(--naranja); }
@@ -54,7 +54,7 @@
   .cuerpo { flex: 1; display: flex; flex-direction: column; justify-content: center; }
 
   /* Etiqueta tipo "pista" */
-  .pista { display: inline-flex; align-items: center; gap: 14px; align-self: flex-start; font-weight: 800; font-size: 28px; letter-spacing: 1px; padding: 10px 26px 10px 12px; border-radius: 999px; margin-bottom: 40px; }
+  .pista { display: inline-flex; align-items: center; gap: 14px; align-self: flex-start; font-weight: 800; font-size: 28px; letter-spacing: 1px; padding: 10px 26px 10px 12px; border-radius: 999px; margin-bottom: 30px; }
   .pista .play { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
   .pista .play svg { width: 18px; height: 18px; margin-left: 3px; }
   .naranja .pista, .cyan .pista { background: var(--blanco); }
@@ -96,7 +96,7 @@
   .eq i { display: block; width: 26px; border-radius: 13px; background: currentColor; }
 
   /* Pie: barra de reproducción como indicador de avance */
-  .pie { height: 72px; display: flex; align-items: center; gap: 24px; font-weight: 800; font-size: 24px; }
+  .pie { flex: none; height: 72px; display: flex; align-items: center; gap: 24px; font-weight: 800; font-size: 24px; }
   .barra { flex: 1; height: 12px; border-radius: 6px; position: relative; }
   .naranja .barra, .cyan .barra { background: rgba(255, 255, 255, 0.35); }
   .blanca .barra { background: var(--gris-claro); }
@@ -110,10 +110,10 @@
   .deslizar svg { width: 40px; height: 22px; }
 
   /* ---------- 1. Portada ---------- */
-  .portada h1 { font-size: 124px; }
+  .portada h1 { font-size: 108px; }
   .portada .bajada { margin-top: 40px; font-size: 42px; max-width: 560px; }
-  .vinilo { right: -180px; bottom: 110px; width: 580px; height: 580px; }
-  .portada .cuerpo { justify-content: flex-start; padding-top: 150px; }
+  .vinilo { right: -170px; top: 190px; width: 520px; height: 520px; }
+  .portada .cuerpo { justify-content: center; }
 
   /* ---------- 4. Top 5 ---------- */
   .lista { display: flex; flex-direction: column; gap: 18px; margin-top: 44px; }
@@ -153,8 +153,59 @@
   .final .papelito { align-self: center; font-size: 52px; margin-top: 34px; }
   .controles { display: flex; align-items: center; gap: 56px; margin-top: 70px; }
   .controles svg { display: block; }
-  .final .logo-grande { height: 92px; margin-top: 70px; }
+  .final .logo-grande { height: 92px; margin-top: 64px; }
   .final .usuario { font-weight: 800; font-size: 32px; margin-top: 16px; }
+
+  /* ---------- Huecos para fotos (se reemplazan por <img> cuando lleguen) ---------- */
+  .marco { position: relative; background: var(--blanco); padding: 14px; border-radius: 30px; flex: none; }
+  .marco .hueco, .marco img { display: flex; width: 100%; height: 100%; border-radius: 20px; object-fit: cover; }
+  .hueco { flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: #eef3f3; border: 4px dashed #b9cfd1; color: #7d9a9d; font-weight: 800; font-size: 24px; text-align: center; line-height: 1.2; padding: 20px; }
+  .hueco svg { width: 70px; height: 70px; }
+  .cinta { position: absolute; top: -18px; left: 50%; width: 130px; height: 38px; margin-left: -65px; background: rgba(255,255,255,0.75); border-radius: 8px; transform: rotate(-4deg); }
+  .blanca .cinta { background: rgba(0,154,166,0.35); }
+
+  /* Destellos y círculos decorativos */
+  .chispa { position: absolute; z-index: 0; }
+
+  /* ---------- 1. Portada: 2026 grande en cian sobre papel ---------- */
+  .portada .linea-tu { font-weight: 900; font-size: 124px; line-height: 1; }
+  .papelito.anio-grande { font-size: 230px; line-height: 0.95; letter-spacing: -6px; padding: 10px 46px 26px; margin: 16px 0 22px -6px; color: var(--cyan); }
+
+  /* ---------- 2. Proyectos ---------- */
+  .fila-21 { display: flex; align-items: center; gap: 0; margin-top: 30px; }
+  .tarjeta-21 { flex: none; width: 420px; background: var(--blanco); border-radius: 44px; padding: 30px 34px 36px; transform: rotate(-3deg); z-index: 2; }
+  .tarjeta-21 .num { display: block; font-weight: 900; font-size: 250px; line-height: 0.92; letter-spacing: -10px; color: var(--naranja); }
+  .tarjeta-21 .txt { display: block; font-weight: 900; font-size: 58px; color: var(--cyan); margin-top: 4px; }
+  .fila-21 .marco { width: 470px; height: 470px; transform: rotate(4deg); margin-left: -30px; z-index: 1; }
+  .provincias { display: inline-flex; align-items: center; gap: 20px; align-self: flex-start; margin-top: 34px; font-size: 88px; padding: 14px 46px 22px 32px; }
+  .provincias svg { width: 78px; height: 96px; flex: none; }
+
+  /* ---------- 3. Participantes ---------- */
+  .collage { display: flex; justify-content: space-between; align-items: center; margin: 26px 0 6px; height: 320px; }
+  .collage .marco { width: 270px; height: 290px; }
+  .collage .marco:nth-child(1) { transform: rotate(-5deg); }
+  .collage .marco:nth-child(2) { transform: rotate(3deg) translateY(20px); }
+  .collage .marco:nth-child(3) { transform: rotate(-2deg); }
+  .collage .hueco { font-size: 20px; }
+  .p3 .numero { font-size: 220px; margin: 10px 0 6px -8px; }
+  .p3 .fila-num { display: flex; align-items: flex-end; gap: 30px; }
+  .p3 .fila-num .unidad { margin-bottom: 34px; }
+
+  /* ---------- 6. Gira ---------- */
+  .fila-gira { display: flex; align-items: center; margin-top: 30px; }
+  .boleto { position: relative; flex: none; width: 440px; background: var(--blanco); color: var(--gris); border-radius: 40px; padding: 34px 40px 36px; transform: rotate(-3deg); z-index: 2; }
+  .boleto::before, .boleto::after { content: ""; position: absolute; top: 76px; width: 44px; height: 44px; border-radius: 50%; background: var(--cyan); }
+  .boleto::before { left: -22px; } .boleto::after { right: -22px; }
+  .boleto .cab { display: flex; justify-content: space-between; font-weight: 900; font-size: 24px; letter-spacing: 3px; color: var(--cyan); padding-bottom: 30px; border-bottom: 5px dashed var(--gris-claro); margin-bottom: 18px; }
+  .boleto .num { display: block; font-weight: 900; font-size: 200px; line-height: 0.92; letter-spacing: -8px; color: var(--naranja); }
+  .boleto .txt { display: block; font-weight: 900; font-size: 50px; color: var(--gris); }
+  .fila-gira .marco { width: 460px; height: 460px; transform: rotate(4deg); margin-left: -36px; z-index: 1; }
+  .p6 .ruta { height: 90px; margin: 4px 0 0; }
+  .p6 .bajada { margin-top: 30px; font-size: 36px; }
+
+  /* ---------- 9. Web ---------- */
+  .web { display: inline-flex; align-items: center; gap: 18px; margin-top: 70px; padding: 18px 38px; border-radius: 999px; background: var(--blanco); color: var(--naranja); font-weight: 900; font-size: 40px; }
+  .web svg { width: 46px; height: 24px; }
 </style>
 </head>
 <body>
@@ -181,7 +232,7 @@
 <!-- ============ 1. PORTADA ============ -->
 <section class="placa naranja portada" id="p1">
   <svg class="papel" viewBox="0 0 1080 1350" preserveAspectRatio="none"><rect width="1080" height="1350" filter="url(#arrugas)" opacity="0.55"/></svg>
-  <!-- Disco de vinilo con el año -->
+  <!-- Disco de vinilo -->
   <svg class="deco vinilo" viewBox="0 0 620 620">
     <circle cx="310" cy="310" r="300" fill="#fff" opacity="0.14"/>
     <circle cx="310" cy="310" r="250" fill="none" stroke="#fff" stroke-opacity="0.22" stroke-width="6"/>
@@ -190,13 +241,16 @@
     <circle cx="310" cy="310" r="100" fill="#fff" opacity="0.9"/>
     <circle cx="310" cy="310" r="14" fill="#e05206"/>
   </svg>
+  <svg class="chispa" style="right:90px; top:760px; width:60px" viewBox="0 0 56 56"><path d="M28 6v44M6 28h44" stroke="#fff" stroke-width="10" stroke-linecap="round"/></svg>
   <div class="cabecera">
     <img src="assets/logo-blanco.png" alt="OAJNU">
     <span class="anio">Nuestro 2026</span>
   </div>
   <div class="cuerpo">
     <span class="pista"><span class="play"><svg><use href="#play" color="#fff"/></svg></span>Resumen del año</span>
-    <h1>Tu 2026 con OAJNU ya está <span class="resaltado">listo</span></h1>
+    <span class="linea-tu">Tu</span>
+    <span class="papelito anio-grande">2026</span>
+    <h1>con OAJNU ya está <span class="resaltado">listo</span></h1>
     <p class="bajada">Deslizá para ver qué hicimos <strong>en todo el país</strong>.</p>
   </div>
   <div class="pie">
@@ -204,31 +258,37 @@
     <span class="deslizar">Deslizá <svg viewBox="0 0 40 22" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 11h34M26 2l10 9-10 9"/></svg></span>
   </div>
 </section>
-
 <!-- ============ 2. PROYECTOS ============ -->
 <section class="placa cyan" id="p2">
   <svg class="papel" viewBox="0 0 1080 1350" preserveAspectRatio="none"><rect width="1080" height="1350" filter="url(#arrugas)" opacity="0.5"/></svg>
+  <svg class="deco" style="right:-120px; top:150px; width:420px; height:420px" viewBox="0 0 420 420"><circle cx="210" cy="210" r="210" fill="#fff" opacity="0.10"/><circle cx="210" cy="210" r="140" fill="none" stroke="#fff" stroke-opacity="0.18" stroke-width="10"/></svg>
+  <svg class="deco" style="left:-90px; bottom:120px; width:300px; height:300px" viewBox="0 0 300 300"><circle cx="150" cy="150" r="150" fill="#fff" opacity="0.08"/></svg>
+  <svg class="chispa" style="right:120px; top:190px; width:56px" viewBox="0 0 56 56"><path d="M28 6v44M6 28h44" stroke="#fff" stroke-width="10" stroke-linecap="round"/></svg>
   <div class="cabecera">
     <img src="assets/logo-blanco.png" alt="OAJNU">
     <span class="anio">Nuestro 2026</span>
   </div>
   <div class="cuerpo">
     <span class="pista"><span class="play"><svg><use href="#play" color="#fff"/></svg></span>Pista 02 · Proyectos</span>
-    <h2>Este año no paramos ni un segundo.</h2>
-    <div class="numero">21</div>
-    <div class="unidad">proyectos</div>
-    <span class="papelito" style="font-size: 56px; margin-top: 30px;">en 8 provincias</span>
+    <h2>Este año no paramos <span class="resaltado">ni un segundo</span>.</h2>
+    <div class="fila-21">
+      <div class="tarjeta-21"><span class="num">21</span><span class="txt">proyectos</span></div>
+      <div class="marco"><span class="cinta"></span><div class="hueco"><svg viewBox="0 0 70 70" fill="currentColor"><circle cx="24" cy="20" r="10"/><circle cx="48" cy="24" r="8"/><path d="M8 58c0-11 7-20 16-20s16 9 16 20z"/><path d="M42 58c0-9 2-14 6-17 7 0 14 7 14 17z"/></svg><span>Foto de<br>participantes</span></div></div>
+    </div>
+    <span class="papelito provincias"><svg viewBox="0 0 78 96"><path d="M39 6C21 6 7 20 7 38c0 24 32 52 32 52s32-28 32-52C71 20 57 6 39 6z" fill="#009aa6"/><circle cx="39" cy="38" r="13" fill="#fff"/></svg>en 8 provincias</span>
   </div>
   <div class="pie">
-    <div class="eq" style="height: 56px; gap: 8px;"><i style="height: 40%; width: 12px"></i><i style="height: 90%; width: 12px"></i><i style="height: 60%; width: 12px"></i><i style="height: 100%; width: 12px"></i></div>
+    <div class="eq" style="height: 56px; gap: 8px;"><i style="height: 45%; width: 12px"></i><i style="height: 95%; width: 12px"></i><i style="height: 60%; width: 12px"></i><i style="height: 100%; width: 12px"></i></div>
     <div class="barra"><b style="width: 17%"></b></div>
     <span class="tiempo">02 / 09</span>
   </div>
 </section>
-
 <!-- ============ 3. PARTICIPANTES ============ -->
-<section class="placa blanca" id="p3">
+<section class="placa blanca p3" id="p3">
   <svg class="papel" viewBox="0 0 1080 1350" preserveAspectRatio="none"><rect width="1080" height="1350" filter="url(#arrugasOscuras)" opacity="0.5"/></svg>
+  <svg class="deco" style="right:-140px; top:120px; width:460px; height:460px" viewBox="0 0 460 460"><circle cx="230" cy="230" r="230" fill="#009aa6" opacity="0.12"/></svg>
+  <svg class="deco" style="left:-110px; bottom:90px; width:360px; height:360px" viewBox="0 0 360 360"><circle cx="180" cy="180" r="180" fill="#e05206" opacity="0.10"/></svg>
+  <svg class="chispa" style="right:110px; top:600px; width:52px" viewBox="0 0 56 56"><path d="M28 6v44M6 28h44" stroke="#009aa6" stroke-width="10" stroke-linecap="round"/></svg>
   <div class="cabecera">
     <img src="assets/logo-naranja.png" alt="OAJNU">
     <span class="anio">Nuestro 2026</span>
@@ -236,17 +296,22 @@
   <div class="cuerpo">
     <span class="pista"><span class="play"><svg><use href="#play" color="#e05206"/></svg></span>Pista 03 · Participantes</span>
     <h2>Y no estuvimos <span class="resaltado">solos/as</span>.</h2>
-    <div class="numero" style="font-size: 260px;">+2800</div>
-    <div class="unidad">participantes</div>
-    <p style="margin-top: 22px;">fueron parte de nuestros proyectos.</p>
+    <div class="collage">
+      <div class="marco" style="background:#fff; border:4px solid var(--gris-claro)"><span class="cinta"></span><div class="hueco"><svg viewBox="0 0 70 70" fill="currentColor"><circle cx="24" cy="20" r="10"/><circle cx="48" cy="24" r="8"/><path d="M8 58c0-11 7-20 16-20s16 9 16 20z"/><path d="M42 58c0-9 2-14 6-17 7 0 14 7 14 17z"/></svg><span>Foto</span></div></div>
+      <div class="marco" style="background:#fff; border:4px solid var(--gris-claro)"><span class="cinta"></span><div class="hueco"><svg viewBox="0 0 70 70" fill="currentColor"><circle cx="24" cy="20" r="10"/><circle cx="48" cy="24" r="8"/><path d="M8 58c0-11 7-20 16-20s16 9 16 20z"/><path d="M42 58c0-9 2-14 6-17 7 0 14 7 14 17z"/></svg><span>Foto</span></div></div>
+      <div class="marco" style="background:#fff; border:4px solid var(--gris-claro)"><span class="cinta"></span><div class="hueco"><svg viewBox="0 0 70 70" fill="currentColor"><circle cx="24" cy="20" r="10"/><circle cx="48" cy="24" r="8"/><path d="M8 58c0-11 7-20 16-20s16 9 16 20z"/><path d="M42 58c0-9 2-14 6-17 7 0 14 7 14 17z"/></svg><span>Foto</span></div></div>
+    </div>
+    <div class="fila-num">
+      <div class="numero">+2800</div>
+    </div>
+    <div class="unidad">participantes <span style="font-weight:400; font-size:40px; color:var(--gris)">fueron parte de nuestros proyectos.</span></div>
   </div>
   <div class="pie">
-    <div class="eq" style="height: 56px; gap: 8px; color: var(--cyan);"><i style="height: 70%; width: 12px"></i><i style="height: 40%; width: 12px"></i><i style="height: 100%; width: 12px"></i><i style="height: 55%; width: 12px"></i></div>
+    <div class="eq" style="height: 56px; gap: 8px; color: var(--cyan);"><i style="height: 45%; width: 12px"></i><i style="height: 95%; width: 12px"></i><i style="height: 60%; width: 12px"></i><i style="height: 100%; width: 12px"></i></div>
     <div class="barra"><b style="width: 28%"></b></div>
     <span class="tiempo">03 / 09</span>
   </div>
 </section>
-
 <!-- ============ 4. TOP 5 ============ -->
 <section class="placa naranja" id="p4">
   <svg class="papel" viewBox="0 0 1080 1350" preserveAspectRatio="none"><rect width="1080" height="1350" filter="url(#arrugas)" opacity="0.55"/></svg>
@@ -281,7 +346,7 @@
   </div>
   <div class="cuerpo">
     <span class="pista"><span class="play"><svg><use href="#play" color="#e05206"/></svg></span>Pista 05 · Voluntariado</span>
-    <h2>Nuevos <span class="resaltado">lanzamientos</span> del año</h2>
+    <h2>Nuevos <span class="resaltado">lanzamientos</span><br>del año</h2>
     <div class="numero">+160</div>
     <div class="lanzamiento">
       <div class="tapa">
@@ -289,7 +354,7 @@
         <div><span>Nuevas voces</span><small>EDICIÓN 2026</small></div>
       </div>
       <div>
-        <span class="badge">NUEVO</span>
+        <span class="badge">NUEVOS</span>
         <p><strong style="color: var(--naranja)">voluntarios/as</strong> se sumaron a OAJNU.</p>
       </div>
     </div>
@@ -302,36 +367,38 @@
 </section>
 
 <!-- ============ 6. DE GIRA ============ -->
-<section class="placa cyan" id="p6">
+<section class="placa cyan p6" id="p6">
   <svg class="papel" viewBox="0 0 1080 1350" preserveAspectRatio="none"><rect width="1080" height="1350" filter="url(#arrugas)" opacity="0.5"/></svg>
+  <svg class="deco" style="right:-120px; top:150px; width:420px; height:420px" viewBox="0 0 420 420"><circle cx="210" cy="210" r="210" fill="#fff" opacity="0.10"/><circle cx="210" cy="210" r="140" fill="none" stroke="#fff" stroke-opacity="0.18" stroke-width="10"/></svg>
+  <svg class="deco" style="left:-90px; bottom:120px; width:300px; height:300px" viewBox="0 0 300 300"><circle cx="150" cy="150" r="150" fill="#fff" opacity="0.08"/></svg>
+  <svg class="chispa" style="right:120px; top:190px; width:56px" viewBox="0 0 56 56"><path d="M28 6v44M6 28h44" stroke="#fff" stroke-width="10" stroke-linecap="round"/></svg>
   <div class="cabecera">
     <img src="assets/logo-blanco.png" alt="OAJNU">
     <span class="anio">Nuestro 2026</span>
   </div>
   <div class="cuerpo">
     <span class="pista"><span class="play"><svg><use href="#play" color="#fff"/></svg></span>Pista 06 · De gira</span>
-    <h2>OAJNU <span class="resaltado">de gira</span></h2>
-    <div class="gira">
-      <!-- Ruta punteada entre sedes (ilustrativa) -->
-      <svg class="ruta" viewBox="0 0 888 190" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M40 150 C 180 20, 300 20, 420 110 S 680 190, 840 50" stroke-width="8" stroke-dasharray="2 26"/>
-        <circle cx="40" cy="150" r="20" fill="#fff"/>
-        <circle cx="420" cy="110" r="20" fill="#fff"/>
-        <circle cx="840" cy="50" r="20" fill="#fff"/>
-        <circle cx="236" cy="54" r="12" fill="#fff" stroke="none"/>
-        <circle cx="640" cy="152" r="12" fill="#fff" stroke="none"/>
-      </svg>
-      <div class="numero" style="margin-top: 0;">23</div>
-      <div class="unidad">voluntarios/as</div>
-      <p style="margin-top: 22px;">viajaron por el país para ser parte de <strong>proyectos de otras sedes</strong>.</p>
+    <h2>OAJNU <span class="resaltado">de gira</span> por el país</h2>
+    <!-- Ruta punteada ilustrativa (no representa sedes reales) -->
+    <svg class="ruta" viewBox="0 0 888 120" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M30 90 C 170 0, 300 10, 440 70 S 700 120, 858 30" stroke-width="8" stroke-dasharray="2 24"/>
+      <circle cx="30" cy="90" r="18" fill="#fff"/><circle cx="440" cy="70" r="18" fill="#fff"/><circle cx="858" cy="30" r="18" fill="#fff"/>
+    </svg>
+    <div class="fila-gira">
+      <div class="boleto">
+        <div class="cab"><span>GIRA 2026</span><span>✈ SEDES</span></div>
+        <span class="num">23</span>
+        <span class="txt">voluntarios/as</span>
+      </div>
+      <div class="marco"><span class="cinta"></span><div class="hueco"><svg viewBox="0 0 70 70" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="22" width="42" height="36" rx="8"/><path d="M26 22v-8h18v8M26 34v12M44 34v12"/></svg><span>Foto de voluntarios/as<br>viajando</span></div></div>
     </div>
+    <p class="bajada">viajaron por el país para ser parte de <strong>proyectos de otras sedes</strong>.</p>
   </div>
   <div class="pie">
     <div class="barra"><b style="width: 61%"></b></div>
     <span class="tiempo">06 / 09</span>
   </div>
 </section>
-
 <!-- ============ 7. COLABORACIONES ============ -->
 <section class="placa naranja" id="p7">
   <svg class="papel" viewBox="0 0 1080 1350" preserveAspectRatio="none"><rect width="1080" height="1350" filter="url(#arrugas)" opacity="0.55"/></svg>
@@ -387,7 +454,7 @@
       <svg width="72" height="72" viewBox="0 0 72 72" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 30v-4a10 10 0 0 1 10-10h34M48 6l10 10-10 10"/><path d="M58 42v4a10 10 0 0 1-10 10H14M24 66 14 56l10-10"/></svg>
     </div>
     <img class="logo-grande" src="assets/logo-blanco.png" alt="OAJNU">
-    <span class="usuario">@oajnu</span>
+    <span class="web"><svg viewBox="0 0 46 24" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h38M31 3l10 9-10 9"/></svg>www.oajnu.org</span>
   </div>
   <div class="pie">
     <div class="barra"><b style="width: 98%"></b></div>
